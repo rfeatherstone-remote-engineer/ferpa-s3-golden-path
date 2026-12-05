@@ -1,10 +1,10 @@
-# FERPA / SB 29 / HIPAA Compliant S3 Storage Module ("Golden Path")
+# FERPA S3 Golden Path (`us-east-2`)
+[![Terraform Security & Compliance CI](https://github.com)](https://github.com)
 
-AWS `us-east-2` (Ohio) Terraform baseline enforcing **FERPA**, **HIPAA/HITECH**, **COPPA (2025 FTC)**, **Ohio SB 29**, and **ORC 3319.321**.
+**Ohio-first (\`us-east-2\`) immutable S3 vault module** enforcing FERPA, HIPAA/HITECH, Ohio SB 29, ORC § 3319.321, and 7-year (2,555-day) WORM compliance.
 
-| Control Domain | Citation | Enforced Guardrail |
-| :--- | :--- | :--- |
-| **Encryption** | FERPA / HIPAA 164.312(a) | Dedicated CMK KMS + Annual Rotation + Bucket Keys |
-| **Immutability** | OAC 5160-35 / HIPAA 164.530(j) | S3 Object Lock (`COMPLIANCE`, `>= 2,555 days` / 7 yrs) |
-| **Network/TLS** | Ohio SB 29 / COPPA | 100% Public Block + `DenyInsecureTransport` (TLS 1.2+) |
-| **Anti-ClickOps** | ORC 3319.321 | `ForbidManualStateMutation` + GitHub OIDC CI |
+## Controls Enforced
+- **Encryption:** Customer-managed KMS (`aws:kms`) with Bucket Key enabled.
+- **Immutability:** S3 Object Lock in `COMPLIANCE` mode (`2555` days).
+- **Network & Access:** TLS-only bucket policy + strict 4-flag Public Access Block.
+- **Examples:** See `examples/basic/main.tf`.
